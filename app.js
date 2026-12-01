@@ -84,6 +84,7 @@ let animationFrame = null;
 let animationStartedAt = 0;
 let isPlaying = false;
 let isComplete = false;
+let animationProgress = 0;
 const replayDuration = 2200;
 
 function format(value, digits = 2) {
@@ -101,6 +102,7 @@ function renderProjectile() {
 
   stopAnimation();
   isComplete = false;
+  animationProgress = 0;
   const speed = Number(speedInput.value);
   const angleDeg = Number(angleInput.value);
   const gravity = Number(gravityInput.value);
@@ -140,6 +142,7 @@ function renderProjectile() {
 function finishAnimation() {
   stopAnimation();
   isComplete = true;
+  animationProgress = 1;
   const length = trajectoryPath.getTotalLength();
   const end = trajectoryPath.getPointAtLength(length);
   marker.setAttribute("cx", end.x);
@@ -151,6 +154,7 @@ function finishAnimation() {
 function animateProjectile(timestamp) {
   if (!isPlaying) return;
   const progress = Math.min((timestamp - animationStartedAt) / replayDuration, 1);
+  animationProgress = progress;
   const point = trajectoryPath.getPointAtLength(trajectoryPath.getTotalLength() * progress);
   marker.setAttribute("cx", point.x);
   marker.setAttribute("cy", point.y);
@@ -175,7 +179,7 @@ launchButton?.addEventListener("click", () => {
     return;
   }
   isPlaying = true;
-  animationStartedAt = performance.now();
+  animationStartedAt = performance.now() - animationProgress * replayDuration;
   launchButton.textContent = "Pause simulation";
   simulationState.textContent = "PROJECTILE IN MOTION";
   animationFrame = requestAnimationFrame(animateProjectile);

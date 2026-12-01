@@ -17,7 +17,7 @@ export function calculateProjectile({ speed, angleDeg, gravity }) {
   const range = horizontalVelocity * flightTime;
   const maxHeight = (verticalVelocity ** 2) / (2 * gravity);
 
-  return { horizontalVelocity, verticalVelocity, flightTime, range, maxHeight };
+  return { horizontalVelocity, verticalVelocity, gravity, flightTime, range, maxHeight };
 }
 
 export function projectilePosition({ horizontalVelocity, verticalVelocity, gravity }, time) {

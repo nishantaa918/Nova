@@ -6,33 +6,42 @@ NOVA is an independent, iPad-first interactive science and mathematics learning 
 
 ## Current status
 
-**Foundation v0.1 — homepage prototype**
+**Foundation v0.2 — interactive learning prototype**
 
 Implemented:
 - Premium spatial/scientific homepage direction
 - Physics, Chemistry, Mathematics and Biology department cards
-- Top navigation and compact desktop sidebar
-- Responsive mobile navigation drawer
-- Dark, light and system theme cycling
-- Local theme preference persistence
-- CSS-built scientific artwork (no paid assets or APIs)
+- Responsive top navigation and mobile navigation drawer
+- Dark, light and system theme selection with local preference persistence
+- Interactive Projectile Motion Lab with adjustable initial speed, launch angle and gravity
+- Live trajectory graph, replay/pause controls, horizontal range, maximum height and flight-time readouts
+- Standalone SI-unit physics model with automated Node.js tests
+- CSS-built scientific artwork; no paid assets, APIs or backend required
 
 Not implemented yet:
-- Working scientific simulations
-- Department learning pages
+- Dedicated department and topic pages
 - Search, bookmarks and progress tracking
+- Additional experiments and lesson content
 - Backend or accounts
 
 ## Run locally
 
-This first prototype uses browser-native HTML, CSS and JavaScript. Open `index.html` in a browser, or serve the folder with any static web server.
+NOVA uses browser-native HTML, CSS and JavaScript modules. Serve the repository root with a static web server (for example, `python -m http.server 8000`) and open the local address in a modern browser. ES modules should be served over HTTP rather than opened directly as a `file://` page.
+
+## Run tests
+
+Requires Node.js 20 or newer:
+
+```bash
+node --test tests/*.test.mjs
+```
 
 ## Project principles
 
 1. NOVA is completely separate from QuantX.
 2. No paid APIs or mandatory subscriptions.
 3. Scientific calculations and visual rendering must remain separate.
-4. Every experiment needs documented assumptions, units and tests.
+4. Every experiment documents assumptions, units and tests.
 5. Keep modules small and independently reviewable.
 6. Test on iPad Safari in portrait and landscape.
 
@@ -40,16 +49,19 @@ This first prototype uses browser-native HTML, CSS and JavaScript. Open `index.h
 
 ```text
 NOVA/
+├── .github/workflows/tests.yml
+├── tests/projectile.test.mjs
 ├── index.html
-├── css/
-│   ├── tokens.css
-│   └── styles.css
-├── src/
-│   └── app.js
-└── docs/
-    └── ROADMAP.md
+├── styles.css
+├── tokens.css
+├── app.js
+├── physics.mjs
+├── README.md
+├── CHANGELOG.md
+├── ROADMAP.md
+└── LICENSE
 ```
 
 ## License
 
-MIT is proposed for the project. Confirm ownership and licensing of any third-party assets or content before publishing.
+MIT.

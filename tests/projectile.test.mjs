@@ -7,7 +7,7 @@ const closeTo = (actual, expected, tolerance = 1e-8) =>
 
 test("45 degree launch produces the expected range, height and flight time", () => {
   const result = calculateProjectile({ speed: 20, angleDeg: 45, gravity: 9.8 });
-  closeTo(result.flightTime, 2.886255);
+  closeTo(result.flightTime, 2.8861501272920305);
   closeTo(result.range, 40.81632653061224);
   closeTo(result.maxHeight, 10.204081632653061);
 });

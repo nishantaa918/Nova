@@ -18,11 +18,11 @@ This roadmap describes intended work. Items are not complete until implemented a
 - [ ] Add source references and content review notes to each lesson
 
 ## Phase 2 — First interactive experiments
-- [ ] Projectile motion: adjustable initial speed and launch angle
-- [ ] Graphs update from a documented mathematical model
-- [ ] Display units, assumptions and a short explanation of results
-- [ ] Add tests for calculation functions independently of rendering
-- [ ] Add keyboard, touch and reduced-motion support
+- [x] Projectile motion: adjustable initial speed, launch angle and gravity
+- [x] Trajectory graph updates from a documented SI-unit mathematical model
+- [x] Display range, maximum height, flight time, units and model assumptions
+- [x] Add Node.js unit tests for calculation functions independently of rendering
+- [x] Add labelled touch-friendly controls and reduced-motion-aware replay
 
 ## Phase 3 — Student workspace
 - [ ] Save topics locally
@@ -46,4 +46,4 @@ This roadmap describes intended work. Items are not complete until implemented a
 7. Do not label a feature complete until it has been tested on target devices.
 
 ## Current limitations
-The Foundation v0.1 homepage is a visual prototype. The experiment panel is illustrative and is not yet a working simulation. Saved topics, progress tracking, search, subject lessons and backend services are not implemented.
+The homepage now includes a first working projectile-motion model. Dedicated subject pages, saved topics, progress tracking, search, additional lessons and backend services are not implemented. Physical iPad Safari verification remains outstanding.

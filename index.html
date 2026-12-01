@@ -117,25 +117,46 @@
             <a class="button button-secondary" href="#pathways">Explore experiments <span>↗</span></a>
           </div>
           <div class="experiment-preview">
-            <div class="preview-top"><span>PHYSICS / MECHANICS</span><span class="preview-status"><i></i> INTERACTIVE PREVIEW</span></div>
+            <div class="preview-top"><span>PHYSICS / MECHANICS</span><span class="preview-status"><i></i> LIVE MODEL</span></div>
             <div class="trajectory-scene">
               <div class="trajectory-grid"></div>
               <div class="trajectory-axis axis-x"></div><div class="trajectory-axis axis-y"></div>
-              <svg viewBox="0 0 520 245" preserveAspectRatio="none" aria-label="Illustration of a projectile trajectory">
+              <svg id="trajectorySvg" viewBox="0 0 520 245" preserveAspectRatio="none" role="img" aria-label="Live projectile trajectory graph">
                 <defs><linearGradient id="pathGlow" x1="0" x2="1"><stop offset="0" stop-color="#3ba9e8"/><stop offset="1" stop-color="#82e5ef"/></linearGradient></defs>
-                <path class="trajectory-shadow" d="M45 198 Q255 -15 470 198" />
-                <path class="trajectory-path" d="M45 198 Q255 -15 470 198" />
-                <circle class="trajectory-point" cx="45" cy="198" r="5"/><circle class="trajectory-point end" cx="470" cy="198" r="5"/>
+                <path id="trajectoryShadow" class="trajectory-shadow" d="M45 198 Q255 -15 470 198"/>
+                <path id="trajectoryPath" class="trajectory-path" d="M45 198 Q255 -15 470 198"/>
+                <circle id="trajectoryLaunch" class="trajectory-point" cx="45" cy="198" r="5"/>
+                <circle id="trajectoryLanding" class="trajectory-point end" cx="470" cy="198" r="5"/>
+                <circle id="trajectoryMarker" class="trajectory-marker" cx="45" cy="198" r="6"/>
               </svg>
-              <div class="launch-point"></div><div class="trajectory-label">PROJECTILE MOTION</div>
-              <div class="axis-label x-label">DISTANCE →</div><div class="axis-label y-label">HEIGHT ↑</div>
+              <div class="trajectory-label">PROJECTILE MOTION</div>
+              <div class="axis-label x-label">HORIZONTAL DISTANCE →</div><div class="axis-label y-label">HEIGHT ↑</div>
             </div>
-            <div class="preview-controls">
-              <div><small>INITIAL VELOCITY</small><strong>20 <em>m/s</em></strong></div>
-              <div><small>LAUNCH ANGLE</small><strong>45<em>°</em></strong></div>
-              <div><small>GRAVITY</small><strong>9.8 <em>m/s²</em></strong></div>
-              <span class="preview-lock">SIMULATION COMING SOON</span>
+            <div class="simulation-controls">
+              <div class="control-row">
+                <label for="speedRange"><span>INITIAL SPEED</span><output id="speedValue" for="speedRange">20 m/s</output></label>
+                <input id="speedRange" type="range" min="5" max="50" step="1" value="20">
+              </div>
+              <div class="control-row">
+                <label for="angleRange"><span>LAUNCH ANGLE</span><output id="angleValue" for="angleRange">45°</output></label>
+                <input id="angleRange" type="range" min="5" max="85" step="1" value="45">
+              </div>
+              <div class="control-row">
+                <label for="gravityRange"><span>GRAVITY</span><output id="gravityValue" for="gravityRange">9.8 m/s²</output></label>
+                <input id="gravityRange" type="range" min="1" max="20" step="0.1" value="9.8">
+              </div>
             </div>
+            <div class="simulation-results" aria-live="polite">
+              <div class="result-cell"><small>HORIZONTAL RANGE</small><strong id="rangeResult">40.8 <em>m</em></strong></div>
+              <div class="result-cell"><small>MAXIMUM HEIGHT</small><strong id="heightResult">10.2 <em>m</em></strong></div>
+              <div class="result-cell"><small>FLIGHT TIME</small><strong id="timeResult">2.89 <em>s</em></strong></div>
+            </div>
+            <div class="simulation-actions">
+              <button class="button button-primary simulation-button" id="launchButton" type="button">Run simulation <span>↗</span></button>
+              <button class="button button-secondary simulation-reset" id="resetSimulation" type="button">Reset</button>
+              <span class="simulation-state" id="simulationState" role="status">READY TO EXPLORE</span>
+            </div>
+            <p class="model-note">Ideal projectile model · no air resistance · level launch and landing surface</p>
           </div>
         </section>
 

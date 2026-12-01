@@ -297,3 +297,27 @@ html[data-theme="light"] .trajectory-scene { background: linear-gradient(180deg,
   .result-cell small { font-size: 6px; }
   .simulation-state { width: 100%; margin-left: 0; }
 }
+
+/* Projectile graph: physical aspect ratio and animated path trace */
+.trajectory-progress {
+  fill: none;
+  stroke: #9aeaff;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 5px #69dcff99);
+  pointer-events: none;
+}
+#xAxisScale {
+  right: 8%;
+  bottom: 5%;
+  max-width: 75%;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+#yAxisScale {
+  top: 8%;
+  left: 3%;
+  max-height: 70%;
+  font-variant-numeric: tabular-nums;
+}

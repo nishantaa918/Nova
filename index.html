@@ -125,12 +125,13 @@
                 <defs><linearGradient id="pathGlow" x1="0" x2="1"><stop offset="0" stop-color="#3ba9e8"/><stop offset="1" stop-color="#82e5ef"/></linearGradient></defs>
                 <path id="trajectoryShadow" class="trajectory-shadow" d="M45 198 Q255 -15 470 198"/>
                 <path id="trajectoryPath" class="trajectory-path" d="M45 198 Q255 -15 470 198"/>
+                <path id="trajectoryProgress" class="trajectory-progress" d="M45 198 Q255 -15 470 198"/>
                 <circle id="trajectoryLaunch" class="trajectory-point" cx="45" cy="198" r="5"/>
                 <circle id="trajectoryLanding" class="trajectory-point end" cx="470" cy="198" r="5"/>
                 <circle id="trajectoryMarker" class="trajectory-marker" cx="45" cy="198" r="6"/>
               </svg>
               <div class="trajectory-label">PROJECTILE MOTION</div>
-              <div class="axis-label x-label">HORIZONTAL DISTANCE →</div><div class="axis-label y-label">HEIGHT ↑</div>
+              <div class="axis-label x-label" id="xAxisScale">DISTANCE · METRES →</div><div class="axis-label y-label" id="yAxisScale">HEIGHT · METRES ↑</div>
             </div>
             <div class="simulation-controls">
               <div class="control-row">

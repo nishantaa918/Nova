@@ -1,42 +1,47 @@
+/* NOVA design tokens — Foundation v0.1 */
 :root {
   color-scheme: dark;
   --bg: #08111f;
-  --bg-soft: #0b1727;
-  --surface: #101e30;
-  --surface-raised: #14243a;
-  --surface-hover: #1a2d45;
-  --text: #f0f6fc;
-  --muted: #9aacc0;
-  --subtle: #657b94;
-  --line: rgba(157, 187, 216, .13);
-  --accent: #71d9f2;
-  --accent-strong: #35b9e6;
-  --accent-soft: rgba(83, 199, 235, .12);
-  --sidebar-width: 224px;
-  --topbar-height: 70px;
-  --radius: 18px;
+  --bg-soft: #0b1728;
+  --surface: #101f33;
+  --surface-raised: #14263d;
+  --surface-glass: rgba(17, 34, 54, .72);
+  --text: #edf5ff;
+  --muted: #9aacc2;
+  --subtle: #6f849e;
+  --line: rgba(173, 203, 232, .13);
+  --line-strong: rgba(173, 203, 232, .22);
+  --accent: #67d7f2;
+  --accent-strong: #38b9e4;
+  --accent-soft: rgba(72, 194, 230, .13);
+  --physics: #56b9f4;
+  --chemistry: #b49aff;
+  --mathematics: #65d9b0;
+  --biology: #f0bd70;
+  --shadow: 0 24px 70px rgba(0, 0, 0, .28);
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --sidebar-width: 248px;
+  --content-width: 1240px;
   --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-display: "Space Grotesk", "DM Sans", sans-serif;
 }
-:root[data-theme="light"] {
+html[data-theme="light"] {
   color-scheme: light;
-  --bg: #f4f7fb;
-  --bg-soft: #edf2f8;
+  --bg: #f3f7fb;
+  --bg-soft: #edf3f9;
   --surface: #ffffff;
-  --surface-raised: #f7faff;
-  --surface-hover: #eaf1f8;
-  --text: #142235;
-  --muted: #566b82;
-  --subtle: #8192a5;
-  --line: rgba(30, 59, 88, .12);
-  --accent: #087fa8;
-  --accent-strong: #087fa8;
-  --accent-soft: rgba(8, 127, 168, .09);
+  --surface-raised: #f8fbff;
+  --surface-glass: rgba(255, 255, 255, .78);
+  --text: #14263b;
+  --muted: #52677e;
+  --subtle: #75889c;
+  --line: rgba(37, 67, 98, .12);
+  --line-strong: rgba(37, 67, 98, .2);
+  --accent: #087fa9;
+  --accent-strong: #087fa9;
+  --accent-soft: rgba(8, 127, 169, .09);
+  --shadow: 0 24px 70px rgba(31, 58, 83, .1);
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 90px; }
-body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-body); -webkit-font-smoothing: antialiased; }
-button, a { font: inherit; }
-a { color: inherit; text-decoration: none; }
-button { color: inherit; }
-::selection { background: var(--accent); color: #06111d; }

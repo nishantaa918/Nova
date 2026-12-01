@@ -1,54 +1,58 @@
+/* NOVA foundation interactions — no framework or external API required. */
 const root = document.documentElement;
-const themeButton = document.querySelector("#themeToggle");
-const themeSymbol = document.querySelector("#themeSymbol");
-const themeText = document.querySelector("#themeText");
-const menuToggle = document.querySelector("#menuToggle");
-const sidebar = document.querySelector("#sidebar");
-const overlay = document.querySelector("#mobileOverlay");
+const themeButton = document.getElementById("themeToggle");
+const themeText = document.getElementById("themeText");
+const themeSymbol = document.getElementById("themeSymbol");
+const menuToggle = document.getElementById("menuToggle");
+const overlay = document.getElementById("mobileOverlay");
+const sidebar = document.getElementById("sidebar");
 
-const storedTheme = localStorage.getItem("nova-theme") || "system";
-let selectedTheme = storedTheme;
+const themes = ["dark", "light", "system"];
+let themeMode = "dark";
 
-function applyTheme(choice) {
-  selectedTheme = choice;
-  const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-  const actual = choice === "system" ? (systemDark ? "dark" : "light") : choice;
-  root.dataset.theme = actual;
-  themeText.textContent = choice === "system" ? "System" : choice[0].toUpperCase() + choice.slice(1);
-  themeSymbol.textContent = actual === "dark" ? "◐" : "☼";
-  themeButton.setAttribute("aria-label", `Appearance: ${choice}. Activate to change.`);
-  localStorage.setItem("nova-theme", choice);
+try {
+  const saved = localStorage.getItem("nova-theme");
+  if (themes.includes(saved)) themeMode = saved;
+} catch {
+  // Storage can be unavailable in private browsing; the page still works.
 }
 
-const themeOrder = ["dark", "light", "system"];
-themeButton.addEventListener("click", () => {
-  const next = themeOrder[(themeOrder.indexOf(selectedTheme) + 1) % themeOrder.length];
-  applyTheme(next);
-});
+function applyTheme() {
+  const resolved = themeMode === "system"
+    ? (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")
+    : themeMode;
 
-window.matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", () => {
-  if (selectedTheme === "system") applyTheme("system");
-});
-
-function closeMenu() {
-  sidebar.classList.remove("open");
-  overlay.classList.remove("show");
-  menuToggle.setAttribute("aria-expanded", "false");
+  root.dataset.theme = resolved;
+  if (themeText) themeText.textContent = themeMode[0].toUpperCase() + themeMode.slice(1);
+  if (themeSymbol) themeSymbol.textContent = themeMode === "dark" ? "◐" : themeMode === "light" ? "☼" : "◑";
+  try { localStorage.setItem("nova-theme", themeMode); } catch { /* Optional persistence. */ }
 }
-menuToggle.addEventListener("click", () => {
-  const open = sidebar.classList.toggle("open");
-  overlay.classList.toggle("show", open);
-  menuToggle.setAttribute("aria-expanded", String(open));
-});
-overlay.addEventListener("click", closeMenu);
-sidebar.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
 
-document.querySelectorAll('.side-nav a, .top-links a').forEach(link => {
-  link.addEventListener("click", () => {
-    document.querySelectorAll(".side-nav a").forEach(item => item.classList.remove("active"));
-    const match = sidebar.querySelector(`a[href="${link.getAttribute("href")}"]`);
-    if (match) match.classList.add("active");
-  });
+themeButton?.addEventListener("click", () => {
+  themeMode = themes[(themes.indexOf(themeMode) + 1) % themes.length];
+  applyTheme();
 });
 
-applyTheme(storedTheme);
+const systemPreference = window.matchMedia("(prefers-color-scheme: light)");
+systemPreference.addEventListener?.("change", () => {
+  if (themeMode === "system") applyTheme();
+});
+
+function setMenu(open) {
+  document.body.classList.toggle("menu-open", open);
+  menuToggle?.setAttribute("aria-expanded", String(open));
+  menuToggle?.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+}
+
+menuToggle?.addEventListener("click", () => {
+  setMenu(!document.body.classList.contains("menu-open"));
+});
+overlay?.addEventListener("click", () => setMenu(false));
+sidebar?.querySelectorAll("a").forEach((link) => {
+  link.addEventListener("click", () => setMenu(false));
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") setMenu(false);
+});
+
+applyTheme();

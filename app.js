@@ -71,6 +71,9 @@ const heightResult = document.getElementById("heightResult");
 const timeResult = document.getElementById("timeResult");
 const trajectoryPath = document.getElementById("trajectoryPath");
 const trajectoryShadow = document.getElementById("trajectoryShadow");
+const trajectoryProgress = document.getElementById("trajectoryProgress");
+const xAxisScale = document.getElementById("xAxisScale");
+const yAxisScale = document.getElementById("yAxisScale");
 const marker = document.getElementById("trajectoryMarker");
 const landing = document.getElementById("trajectoryLanding");
 const launchButton = document.getElementById("launchButton");
@@ -85,6 +88,7 @@ let animationStartedAt = 0;
 let isPlaying = false;
 let isComplete = false;
 let animationProgress = 0;
+let trajectoryLength = 0;
 const replayDuration = 2200;
 
 function format(value, digits = 2) {
@@ -115,13 +119,17 @@ function renderProjectile() {
   heightResult.innerHTML = `${format(currentModel.maxHeight, 2)} <em>m</em>`;
   timeResult.innerHTML = `${format(currentModel.flightTime, 2)} <em>s</em>`;
 
-  const rangeScale = currentModel.range || 1;
-  const heightScale = currentModel.maxHeight || 1;
-  const points = Array.from({ length: 81 }, (_, index) => {
-    const time = currentModel.flightTime * index / 80;
+  // Keep one shared metres-to-pixels scale on both axes. The previous
+  // implementation stretched X and Y independently, making every launch
+  // look like the same parabola even when the physical values changed.
+  const widthScale = (plot.right - plot.left) / Math.max(currentModel.range * 1.12, 1);
+  const heightScale = (plot.baseline - plot.top) / Math.max(currentModel.maxHeight * 1.18, 1);
+  const pixelsPerMetre = Math.min(6, widthScale, heightScale);
+  const points = Array.from({ length: 101 }, (_, index) => {
+    const time = currentModel.flightTime * index / 100;
     const position = projectilePosition(currentModel, time);
-    const x = plot.left + (position.x / rangeScale) * (plot.right - plot.left);
-    const y = plot.baseline - (position.y / heightScale) * (plot.baseline - plot.top);
+    const x = plot.left + position.x * pixelsPerMetre;
+    const y = plot.baseline - position.y * pixelsPerMetre;
     return { x, y };
   });
   const pathData = points.map((point, index) =>
@@ -130,6 +138,14 @@ function renderProjectile() {
 
   trajectoryPath.setAttribute("d", pathData);
   trajectoryShadow?.setAttribute("d", pathData);
+  trajectoryProgress?.setAttribute("d", pathData);
+  if (trajectoryProgress) {
+    trajectoryLength = trajectoryProgress.getTotalLength();
+    trajectoryProgress.style.strokeDasharray = String(trajectoryLength);
+    trajectoryProgress.style.strokeDashoffset = String(trajectoryLength);
+  }
+  if (xAxisScale) xAxisScale.textContent = `DISTANCE 0–${format(currentModel.range)} m →`;
+  if (yAxisScale) yAxisScale.textContent = `HEIGHT ${format(currentModel.maxHeight)} m ↑`;
   const end = points[points.length - 1];
   landing?.setAttribute("cx", end.x);
   landing?.setAttribute("cy", end.y);
@@ -147,6 +163,7 @@ function finishAnimation() {
   const end = trajectoryPath.getPointAtLength(length);
   marker.setAttribute("cx", end.x);
   marker.setAttribute("cy", end.y);
+  if (trajectoryProgress) trajectoryProgress.style.strokeDashoffset = "0";
   launchButton.textContent = "Replay simulation";
   simulationState.textContent = "SIMULATION COMPLETE";
 }
@@ -155,9 +172,10 @@ function animateProjectile(timestamp) {
   if (!isPlaying) return;
   const progress = Math.min((timestamp - animationStartedAt) / replayDuration, 1);
   animationProgress = progress;
-  const point = trajectoryPath.getPointAtLength(trajectoryPath.getTotalLength() * progress);
+  const point = trajectoryPath.getPointAtLength(trajectoryLength * progress);
   marker.setAttribute("cx", point.x);
   marker.setAttribute("cy", point.y);
+  if (trajectoryProgress) trajectoryProgress.style.strokeDashoffset = String(trajectoryLength * (1 - progress));
 
   if (progress >= 1) {
     finishAnimation();

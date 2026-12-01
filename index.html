@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08111f">
+  <meta name="description" content="NOVA — Explore, experiment and understand science through interactive learning.">
+  <title>NOVA — Explore the universe of knowledge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="NOVA home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span class="brand-name">NOVA</span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav">
+        <a class="nav-link active" href="#home"><span class="nav-icon">⌂</span><span>Overview</span></a>
+        <a class="nav-link" href="#departments"><span class="nav-icon">✧</span><span>Explore subjects</span></a>
+        <a class="nav-link" href="#experiments"><span class="nav-icon">◉</span><span>Experiments</span></a>
+        <a class="nav-link" href="#pathways"><span class="nav-icon">▤</span><span>Learning paths</span></a>
+      </nav>
+      <div class="side-label side-label-spaced">YOUR SPACE</div>
+      <nav class="side-nav">
+        <a class="nav-link" href="#saved"><span class="nav-icon">♡</span><span>Saved topics</span></a>
+        <a class="nav-link" href="#progress"><span class="nav-icon">↗</span><span>Your progress</span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-note">
+          <span class="note-orb"></span>
+          <div><strong>Stay curious.</strong><small>There is always more to discover.</small></div>
+        </div>
+        <a class="nav-link" href="#about"><span class="nav-icon">ⓘ</span><span>About NOVA</span></a>
+      </div>
+    </aside>
+
+    <main class="main-area" id="home">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+        <a class="mobile-brand" href="#home"><span class="brand-mark small"><span></span><span></span><span></span></span>NOVA</a>
+        <nav class="top-links" aria-label="Top navigation">
+          <a class="top-link current" href="#home">Home</a>
+          <a class="top-link" href="#departments">Discover</a>
+          <a class="top-link" href="#experiments">Experiments</a>
+        </nav>
+        <div class="top-actions">
+          <span class="edition-label">SCIENCE, REIMAGINED</span>
+          <button class="theme-button" id="themeToggle" aria-label="Change appearance" title="Change appearance">
+            <span class="theme-symbol" id="themeSymbol">◐</span><span class="theme-text" id="themeText">Dark</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-line"></span> A NEW WAY TO EXPERIENCE SCIENCE</div>
+            <h1 id="hero-title">The universe<br>is yours to <span>explore.</span></h1>
+            <p class="hero-description">Go beyond the page. Discover the ideas, patterns and forces that shape our world through interactive science and mathematics.</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#departments">Start exploring <span>↗</span></a>
+              <a class="text-action" href="#experiments">See what you can do <span>→</span></a>
+            </div>
+            <div class="hero-footnote"><span class="live-dot"></span> BUILT FOR THE CURIOUS MIND <span class="footnote-divider">/</span> CLASS 9–UNDERGRADUATE</div>
+          </div>
+          <div class="hero-art" aria-label="Abstract orbital scientific illustration">
+            <div class="art-glow"></div>
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
+            <div class="planet"><div class="planet-highlight"></div><div class="planet-band"></div></div>
+            <span class="satellite satellite-one"></span><span class="satellite satellite-two"></span>
+            <span class="star star-one">✦</span><span class="star star-two">·</span><span class="star star-three">✧</span>
+            <div class="art-caption"><span>FIG. 01</span><span>THE SPACE BETWEEN QUESTIONS</span></div>
+          </div>
+          <div class="hero-index"><span>01</span><span class="index-line"></span><span>04</span></div>
+        </section>
+
+        <section class="section-block departments" id="departments">
+          <div class="section-heading">
+            <div><div class="eyebrow">YOUR SCIENTIFIC UNIVERSE</div><h2>Choose a dimension.</h2></div>
+            <a class="subtle-link" href="#pathways">Explore all subjects <span>↗</span></a>
+          </div>
+          <div class="department-grid">
+            <a class="department-card physics" href="#experiments">
+              <div class="card-top"><span class="department-number">01 / PHYSICS</span><span class="card-arrow">↗</span></div>
+              <div class="department-visual physics-visual"><div class="atom-core"></div><i></i><i></i><i></i><b></b></div>
+              <div class="card-bottom"><h3>Physics</h3><p>Understand the laws of nature.</p></div>
+            </a>
+            <a class="department-card chemistry" href="#experiments">
+              <div class="card-top"><span class="department-number">02 / CHEMISTRY</span><span class="card-arrow">↗</span></div>
+              <div class="department-visual molecule-visual"><span></span><span></span><span></span><span></span><span></span><i></i><i></i><i></i></div>
+              <div class="card-bottom"><h3>Chemistry</h3><p>Explore matter and molecules.</p></div>
+            </a>
+            <a class="department-card mathematics" href="#experiments">
+              <div class="card-top"><span class="department-number">03 / MATHEMATICS</span><span class="card-arrow">↗</span></div>
+              <div class="department-visual math-visual"><div class="math-grid"></div><svg viewBox="0 0 220 120" role="img" aria-label="Abstract mathematical curve"><path d="M5 104 C45 104 47 14 110 14 S174 104 215 104"/></svg><span>ƒ(x)</span></div>
+              <div class="card-bottom"><h3>Mathematics</h3><p>Discover the language of reality.</p></div>
+            </a>
+            <a class="department-card biology" href="#experiments">
+              <div class="card-top"><span class="department-number">04 / BIOLOGY</span><span class="card-arrow">↗</span></div>
+              <div class="department-visual dna-visual"><div class="dna-strand strand-a"></div><div class="dna-strand strand-b"></div><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="card-bottom"><h3>Biology</h3><p>Explore the architecture of life.</p></div>
+            </a>
+          </div>
+        </section>
+
+        <section class="feature-section section-block" id="experiments">
+          <div class="feature-copy">
+            <div class="eyebrow"><span class="eyebrow-line"></span> LEARNING, IN MOTION</div>
+            <h2>Don't just learn it.<br><span>Experience it.</span></h2>
+            <p>Change a variable. Observe what happens. Connect the result to the science behind it. NOVA turns abstract ideas into things you can investigate.</p>
+            <a class="button button-secondary" href="#pathways">Explore experiments <span>↗</span></a>
+          </div>
+          <div class="experiment-preview">
+            <div class="preview-top"><span>PHYSICS / MECHANICS</span><span class="preview-status"><i></i> INTERACTIVE PREVIEW</span></div>
+            <div class="trajectory-scene">
+              <div class="trajectory-grid"></div>
+              <div class="trajectory-axis axis-x"></div><div class="trajectory-axis axis-y"></div>
+              <svg viewBox="0 0 520 245" preserveAspectRatio="none" aria-label="Illustration of a projectile trajectory">
+                <defs><linearGradient id="pathGlow" x1="0" x2="1"><stop offset="0" stop-color="#3ba9e8"/><stop offset="1" stop-color="#82e5ef"/></linearGradient></defs>
+                <path class="trajectory-shadow" d="M45 198 Q255 -15 470 198" />
+                <path class="trajectory-path" d="M45 198 Q255 -15 470 198" />
+                <circle class="trajectory-point" cx="45" cy="198" r="5"/><circle class="trajectory-point end" cx="470" cy="198" r="5"/>
+              </svg>
+              <div class="launch-point"></div><div class="trajectory-label">PROJECTILE MOTION</div>
+              <div class="axis-label x-label">DISTANCE →</div><div class="axis-label y-label">HEIGHT ↑</div>
+            </div>
+            <div class="preview-controls">
+              <div><small>INITIAL VELOCITY</small><strong>20 <em>m/s</em></strong></div>
+              <div><small>LAUNCH ANGLE</small><strong>45<em>°</em></strong></div>
+              <div><small>GRAVITY</small><strong>9.8 <em>m/s²</em></strong></div>
+              <span class="preview-lock">SIMULATION COMING SOON</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="pathways section-block" id="pathways">
+          <div class="section-heading">
+            <div><div class="eyebrow">FOLLOW YOUR CURIOSITY</div><h2>Where will you go next?</h2></div>
+            <span class="section-aside">A universe of connected ideas.</span>
+          </div>
+          <div class="pathway-grid">
+            <article class="pathway-card"><span class="pathway-icon">∿</span><div><small>MATHEMATICS · FOUNDATIONS</small><h3>See calculus differently</h3><p>Explore how change, slope and area connect.</p></div><span class="pathway-arrow">↗</span></article>
+            <article class="pathway-card"><span class="pathway-icon">⌬</span><div><small>CHEMISTRY · MOLECULAR WORLD</small><h3>Think in molecules</h3><p>Discover the structures behind matter.</p></div><span class="pathway-arrow">↗</span></article>
+            <article class="pathway-card"><span class="pathway-icon">⟡</span><div><small>BIOLOGY · LIFE SCIENCES</small><h3>Explore the living cell</h3><p>Meet the tiny systems that make life possible.</p></div><span class="pathway-arrow">↗</span></article>
+          </div>
+        </section>
+
+        <footer class="footer" id="about">
+          <a class="brand footer-brand" href="#home"><span class="brand-mark"><span></span><span></span><span></span></span><span class="brand-name">NOVA</span></a>
+          <p>Made for curious minds.</p>
+          <span>EXPLORE. EXPERIMENT. UNDERSTAND.</span>
+        </footer>
+      </div>
+    </main>
+  </div>
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
